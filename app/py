@@ -1,0 +1,15 @@
+import streamlit as st
+
+st.title("💰 Richard's Tip Calculator")
+
+# Web-based inputs
+bill = st.number_input("How much was the bill?", min_value=0.0, step=0.01)
+tip_p = st.slider("Tip Percentage", 0, 30, 15)
+
+# The Math
+tip_amount = (bill * tip_p) / 100
+total = bill + tip_amount
+
+# Web-based output
+st.header(f"Total Bill: ${total:.2f}")
+st.write(f"The tip amount is ${tip_amount:.2f}")
